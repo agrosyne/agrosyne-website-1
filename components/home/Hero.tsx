@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -22,7 +23,6 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-6">
         <div className="max-w-3xl">
-
           <p className="mb-1 text-sm font-semibold uppercase tracking-[0.35em] text-amber-400">
             Global Commodity Trading
           </p>
@@ -32,13 +32,13 @@ export default function Hero() {
           </h1>
 
           <p className="mt-4 max-w-2xl text-xl leading-8 text-gray-300">
-            Agrosyne delivers agricultural commodities, energy products,
-            metals, and industrial raw materials with dependable sourcing,
-            transparent trade execution, and worldwide logistics support.
+            Agrosyne is a Jaipur-based commodity trading company focused on
+            agriculture, fertilizers, metals and scrap, and oil and gas.
+            We coordinate product sourcing, trade documentation, and
+            shipment arrangements for international buyers and suppliers.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-4">
-
             <Link
               href="/sectors"
               className="rounded-md bg-amber-500 px-8 py-4 font-semibold text-black transition hover:bg-amber-600"
@@ -52,9 +52,7 @@ export default function Hero() {
             >
               Request a Quote
             </Link>
-
           </div>
-
         </div>
       </div>
     </section>

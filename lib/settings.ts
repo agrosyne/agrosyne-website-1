@@ -1,19 +1,16 @@
+
 export type SiteSettings = {
   companyName: string;
   tagline: string;
-
   email: string;
   phone: string;
   address: string;
   website: string;
-
   linkedin: string;
   instagram: string;
   facebook: string;
-
   footerDescription: string;
   copyrightText: string;
-
   seoTitle: string;
   metaDescription: string;
   ogImage: string;
@@ -33,46 +30,37 @@ export const defaultSettings: SiteSettings = {
 
   website: "https://www.agrosyne.com",
 
-  linkedin: "",
-  instagram: "",
-  facebook: "",
+  linkedin: "https://www.linkedin.com/company/agrosyne-global-commodity/",
+  instagram: "https://www.instagram.com/agrosyneglobal",
+  facebook: "https://www.facebook.com/agrosyne",
 
   footerDescription:
-    "Agrosyne is a global commodity trading company dealing in agriculture, oil & gas, metals & scrap, and fertilizers.",
+    "Agrosyne Global Commodity Pvt Ltd is an international commodity trading company focused on agriculture, fertilizers, metals and scrap, and oil and gas.",
 
   copyrightText:
     "© 2026 Agrosyne Global Commodity Pvt Ltd. All rights reserved.",
 
-  seoTitle: "Agrosyne | Global Commodity Trading",
+  seoTitle:
+    "Agrosyne | Agri, Fertilizer, Metals & Energy Commodity Trading",
 
   metaDescription:
-    "Agrosyne is a global commodity trading company specializing in agriculture, oil & gas, metals & scrap, and fertilizers.",
+    "Jaipur based commodity trader: agriculture, fertilizers, metals & scrap, and oil & gas. Sourcing, trade documentation and shipping support for global buyers.",
 
   ogImage: "/og-image.jpg",
 };
 
 /*
  * Temporary settings storage.
- *
- * This will be replaced with MongoDB before
- * production deployment.
+ * Existing storage implementation retained.
  */
 
 let settings: SiteSettings = {
   ...defaultSettings,
 };
 
-/*
- * GET CURRENT SETTINGS
- */
-
 export function getSettings(): SiteSettings {
   return settings;
 }
-
-/*
- * UPDATE SETTINGS
- */
 
 export function updateSettings(
   newSettings: Partial<SiteSettings>

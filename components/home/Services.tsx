@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -14,7 +15,6 @@ export default function Services() {
           {/* LEFT */}
 
           <div>
-
             <p className="mb-6 text-xs font-semibold uppercase tracking-[0.35em] text-[#D8A15D]">
               OUR CAPABILITIES
             </p>
@@ -26,20 +26,20 @@ export default function Services() {
               <br />
               You Can Rely On.
             </h2>
-
           </div>
 
           {/* RIGHT */}
 
           <div className="lg:flex lg:justify-end">
-
             <div className="max-w-[600px]">
 
               <p className="text-lg leading-8 text-slate-300 sm:text-xl sm:leading-9">
-                We manage the complete commodity trade cycle with
-                transparency, compliance and operational excellence—
-                from supplier sourcing and quality inspection to
-                documentation, logistics and international delivery.
+                We handle commodity sourcing and supply across
+                international markets, with a focus on product
+                specifications, quality inspection, trade
+                documentation and shipment coordination.
+                Our approach is built around clear communication
+                and reliable trade execution.
               </p>
 
               {/* BUTTON */}
@@ -52,11 +52,9 @@ export default function Services() {
               </Link>
 
             </div>
-
           </div>
 
         </div>
-
       </div>
     </section>
   );

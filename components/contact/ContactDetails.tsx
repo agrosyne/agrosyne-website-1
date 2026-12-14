@@ -71,7 +71,7 @@ export default function ContactDetails() {
                   </p>
 
                   <a
-                    href="tel:+910000000000"
+                    href="tel:+918290445443"
                     className="mt-2 block text-base font-semibold text-[#0B1F3A] transition hover:text-[#c89b57]"
                   >
                     +91 82904 45443
