@@ -36,7 +36,7 @@ const defaultSettings: SiteSettings = {
 
   email: "info@agrosyne.com",
 
-  phone: "+91 82904 45442",
+  phone: "+91 82904 45443",
 
   address:
     "Plot No. 3, Park House, Infront of Akashwani, MI Road, Jaipur, Rajasthan 302001, India",

@@ -150,7 +150,7 @@ export default function RicePortfolio() {
                   href={item.href}
                   className="mt-10 inline-flex items-center rounded-xl bg-[#c89b57] px-7 py-4 text-base font-semibold text-white transition hover:bg-[#b78946]"
                 >
-                  Explore Products
+                  Contact US
 
                   <ArrowRight className="ml-3 h-5 w-5" />
                 </Link>
