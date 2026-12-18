@@ -1,3 +1,4 @@
+
 import type { MetadataRoute } from "next";
 
 import clientPromise from "@/lib/mongodb";
@@ -7,9 +8,10 @@ const DATABASE_NAME = "test";
 const COLLECTION_NAME = "articles";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl =
+  const baseUrl = (
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "http://localhost:3000";
+    "https://agrosyne.com"
+  ).replace(/\/$/, "");
 
   /*
    * Static public pages
@@ -18,112 +20,171 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
     },
-
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
-
     {
       url: `${baseUrl}/sectors`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,
     },
 
+    // Agriculture
     {
       url: `${baseUrl}/sectors/agriculture`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.85,
     },
 
+    // Rice
     {
       url: `${baseUrl}/sectors/agriculture/rice`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/sectors/agriculture/rice/basmati-rice`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${baseUrl}/sectors/agriculture/rice/non-basmati-rice`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
 
+    // Sugar
     {
       url: `${baseUrl}/sectors/agriculture/sugar`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/sectors/agriculture/sugar/white-sugar`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${baseUrl}/sectors/agriculture/sugar/brown-sugar`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
 
+    // Oil Seeds
     {
       url: `${baseUrl}/sectors/agriculture/oil-seeds`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/sectors/agriculture/oil-seeds/sunflower-oil`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${baseUrl}/sectors/agriculture/oil-seeds/soybean-oil`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
 
+    // Oil & Gas
     {
       url: `${baseUrl}/sectors/oil-gas`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
 
+    // Metals & Scrap
     {
       url: `${baseUrl}/sectors/metals-scrap`,
-      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+
+    // Copper category
+    {
+      url: `${baseUrl}/sectors/metals-scrap/copper`,
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/sectors/metals-scrap/copper/copper-cathode`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${baseUrl}/sectors/metals-scrap/copper/copper-scrap`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
 
+    // Aluminium category
+    {
+      url: `${baseUrl}/sectors/metals-scrap/aluminium`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/sectors/metals-scrap/aluminium/aluminium-ingot`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${baseUrl}/sectors/metals-scrap/aluminium/aluminium-wheels`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${baseUrl}/sectors/metals-scrap/aluminium/aluminium-ubc`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${baseUrl}/sectors/metals-scrap/aluminium/aluminium-engine-block`,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+
+    // Other sectors
     {
       url: `${baseUrl}/sectors/fertilizers`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
 
+    // Other public pages
     {
       url: `${baseUrl}/tradesolutions`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,
     },
-
     {
       url: `${baseUrl}/insights`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
     },
-
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
     },
-
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.3,
     },
-
     {
       url: `${baseUrl}/terms`,
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.3,
     },
-
     {
       url: `${baseUrl}/cookies`,
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.3,
     },
@@ -137,7 +198,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const client = await clientPromise;
-
     const db = client.db(DATABASE_NAME);
 
     const articles = await db
@@ -160,15 +220,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const insightPages: MetadataRoute.Sitemap =
       articles
-        .filter(
-          (article) =>
-            Boolean(article.slug)
-        )
+        .filter((article) => Boolean(article.slug))
         .map((article) => ({
           url: `${baseUrl}/insights/${article.slug}`,
           lastModified: article.publishedAt
             ? new Date(article.publishedAt)
-            : new Date(),
+            : undefined,
           changeFrequency: "monthly" as const,
           priority: 0.7,
         }));
@@ -183,11 +240,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       error
     );
 
-    /*
-     * If MongoDB is temporarily unavailable,
-     * still return the static public sitemap.
-     */
-
+    // Keep static pages available if MongoDB is unavailable.
     return staticPages;
   }
 }
